@@ -22,34 +22,36 @@
 
 - name: Wander
   logo: wander.svg
-  tagline: List pagination that repeated pages forever, and multi-node integration tests in Go
-  summary: Two changes to [Wander](https://openwander.org/wander/), the open source workload orchestrator.
-  groups:
-    - title: "List pagination that repeated pages forever ([PR #56](https://github.com/open-wander/wander/pull/56))"
-      items:
-        - "Found and reported the bug ([issue #55](https://github.com/open-wander/wander/issues/55)): paging through a list could repeat forever, because the paginator compared `next_token` cursors as whole strings while the state store orders them field by field (`team` before `team-a`, create index 9 before 10)"
-        - "The change gives the structs tokenizer an optional comparer that compares each cursor field in index order, with the create index compared as a number; the token format is unchanged and other tokenizers still compare as strings"
-        - "Ordering tests and a namespace pagination test fail before the change and pass with it"
-    - title: "Go integration tests for a multi-node cluster ([PR #60](https://github.com/open-wander/wander/pull/60))"
-      items:
-        - "First stage of moving the integration testing to Go and Testcontainers, as its own Go module so Testcontainers stays out of the release binary's dependencies"
-        - "`TestMain` builds the node image from the checkout's binary, starts the Compose cluster, and removes it with its volumes at the end; a failing test saves every container's log"
-        - "Tests drive the cluster through Wander's `api` package on published ports, covering cluster formation, client readiness with healthy drivers, and variable replication checked with stale reads"
-        - "Every wait has a timeout, writes are never retried, images are pinned by digest, and `t.Cleanup` undoes test writes"
-  links:
-    - { label: "PR #56", url: "https://github.com/open-wander/wander/pull/56" }
-    - { label: "Issue #55", url: "https://github.com/open-wander/wander/issues/55" }
-    - { label: "PR #60", url: "https://github.com/open-wander/wander/pull/60" }
+  tagline: Workload-identity, token renewal, Go upgrades, and integration tests
+  summary: "Ongoing contributor to [Wander](https://openwander.org/wander/), the open source workload orchestrator; now a member of the open-wander organization with full merge rights. The merged PRs:"
+  items:
+    - "[PR #212](https://github.com/open-wander/wander/pull/212) - build with Go 1.27.5 and drop the moby/moby dependency"
+    - "[PR #203](https://github.com/open-wander/wander/pull/203) - replace non-renewable Vault tokens earlier in their TTL"
+    - "[PR #202](https://github.com/open-wander/wander/pull/202) - renew Vault tokens without holding the Vault client's lock"
+    - "[PR #197](https://github.com/open-wander/wander/pull/197) - bring the codebase up to Go 1.27.4 and pin the dev tools"
+    - "[PR #193](https://github.com/open-wander/wander/pull/193) - log tasks in to Vault and OpenBao with workload identities"
+    - "[PR #153](https://github.com/open-wander/wander/pull/153) - issue workload identities that Vault and OpenBao can verify"
+    - "[PR #92](https://github.com/open-wander/wander/pull/92) - launch periodic jobs on the days their cron spec names"
+    - "[PR #87](https://github.com/open-wander/wander/pull/87) - patch otel and gorilla/websocket vulnerabilities"
+    - "[PR #86](https://github.com/open-wander/wander/pull/86) - add a Consul and Vault baseline to the integration cluster"
+    - "[PR #60](https://github.com/open-wander/wander/pull/60) - add Go integration tests for a multi-node cluster"
+    - "[PR #56](https://github.com/open-wander/wander/pull/56) - compare pagination tokens field by field"
 
 - name: awesome-selfhosted
   logo: awesome-selfhosted.svg
   tagline: s3-orchestrator accepted into the curated directory of self-hostable software
   summary: Got [s3-orchestrator](https://github.com/afreidah/s3-orchestrator) accepted into [awesome-selfhosted](https://awesome-selfhosted.net/), the curated directory of free self-hostable software. It's listed under File Transfer - Object Storage & File Servers.
-  items:
-    - Wrote the entry in the project's YAML schema (description, license, platforms, tag) and submitted it to awesome-selfhosted-data
   links:
     - { label: "PR #3121", url: "https://github.com/awesome-selfhosted/awesome-selfhosted-data/pull/3121" }
     - { label: Listing, url: "https://awesome-selfhosted.net/index.html#s3-orchestrator" }
+
+- name: awesome-go
+  logo: go-logo.png
+  tagline: s3-orchestrator accepted into the curated list of Go software
+  summary: Got [s3-orchestrator](https://github.com/afreidah/s3-orchestrator) accepted into [awesome-go](https://awesome-go.com/), the curated list of Go frameworks, libraries and software. It's listed under Server Applications.
+  links:
+    - { label: "PR #6978", url: "https://github.com/avelino/awesome-go/pull/6978" }
+    - { label: Listing, url: "https://awesome-go.com/#server-applications" }
 
 - name: Go Protobuf Library
   logo: go-logo.png
