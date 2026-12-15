@@ -53,6 +53,13 @@
     - { label: "PR #6978", url: "https://github.com/avelino/awesome-go/pull/6978" }
     - { label: Listing, url: "https://awesome-go.com/#server-applications" }
 
+- name: awesome-homelab
+  tagline: s3-orchestrator accepted into the curated homelab list
+  summary: Got [s3-orchestrator](https://github.com/afreidah/s3-orchestrator) accepted into [awesome-homelab](https://github.com/Minh141120/awesome-homelab), a curated list of tools and resources for building and running a homelab. It's listed under the Storage layer.
+  links:
+    - { label: "PR #41", url: "https://github.com/Minh141120/awesome-homelab/pull/41" }
+    - { label: Listing, url: "https://github.com/Minh141120/awesome-homelab#06-storage" }
+
 - name: Go Protobuf Library
   logo: go-logo.png
   tagline: Typo correction, released in v1.25
