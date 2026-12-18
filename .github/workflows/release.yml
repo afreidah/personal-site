@@ -1,0 +1,77 @@
+# -------------------------------------------------------------------------------
+# personal-site - Release
+#
+# Author: Alex Freidah
+#
+# Builds and pushes the site image on every push to main: munchbox's
+# docker-make job runs `make push` against this commit in a Firecracker
+# microVM. The image is tagged from .version, so a merge without a bump
+# republishes that tag.
+#
+# Runs on Vagabond's github-runner on the homelab pool, which the
+# ci-runner-scaler dispatches for this repo's queued self-hosted jobs, because
+# the Vagabond API is reachable only on the LAN. That runner has no Docker, so
+# the build goes to docker-make, and the CLI that dispatches it is built from
+# vagabond's source. The homelab pool has one build slot and Vagabond does not
+# queue, so a dispatch refused for room is tried again every 30s for up to 30
+# minutes. munchbox's github-secrets leaf syncs the workflow's secrets from
+# Vault.
+# -------------------------------------------------------------------------------
+
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: self-hosted
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        with:
+          repository: afreidah/vagabond
+          path: vagabond
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: vagabond/go.mod
+          cache-dependency-path: vagabond/go.sum
+
+      - name: Build and push the image
+        env:
+          VAGABOND_ADDR: https://vagabond.service.consul:4747
+          VAGABOND_TOKEN: ${{ secrets.VAGABOND_TOKEN }}
+          VAGABOND_CA_PEM: ${{ secrets.VAGABOND_CA_PEM }}
+        run: |
+          set -euo pipefail
+
+          cli="$RUNNER_TEMP/vagabond"
+          (cd vagabond && go build -o "$cli" ./cmd/vagabond)
+          export VAGABOND_TLS_CA="$RUNNER_TEMP/vagabond-ca.pem"
+          printf '%s\n' "$VAGABOND_CA_PEM" > "$VAGABOND_TLS_CA"
+
+          deadline=$(( $(date +%s) + 1800 ))
+          while :; do
+            rc=0
+            "$cli" job dispatch \
+              -meta repo=afreidah/personal-site \
+              -meta commit="$GITHUB_SHA" \
+              -meta targets=push \
+              docker-make 2>&1 | tee "$RUNNER_TEMP/dispatch.log" || rc=$?
+            full=$(grep -c -e resources-exceeded -e 'has room' "$RUNNER_TEMP/dispatch.log" || true)
+            if [ "$rc" -ne 2 ] || [ "$full" = 0 ] || [ "$(date +%s)" -ge "$deadline" ]; then
+              exit "$rc"
+            fi
+            echo "The homelab pool has no room; trying again in 30s."
+            sleep 30
+          done

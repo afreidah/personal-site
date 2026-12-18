@@ -4,15 +4,15 @@
 # Author: Alex Freidah
 #
 # Tells gitgogit to mirror this repo as soon as a merge lands, so the Forgejo
-# copy and the image build that runs off it start in seconds instead of waiting
-# for the next poll.
+# copy is current in seconds instead of waiting for the next poll. The image is
+# built by release.yml, not off the mirror.
 #
 # Runs on a self-hosted runner because gitgogit is only reachable from inside
-# the cluster. The runner is ephemeral and provisioned on demand by the
-# ci-runner-scaler, which polls this repo for queued self-hosted jobs.
+# the cluster. The runner is ephemeral: the ci-runner-scaler polls this repo
+# for queued self-hosted jobs and dispatches Vagabond's github-runner for each.
 #
-# Forgejo never runs this file: it reads .forgejo/workflows, which exists, and
-# stops there.
+# Forgejo never runs this file: Actions are turned off on the mirror, so it
+# runs none of this repo's workflows.
 # -------------------------------------------------------------------------------
 
 name: Mirror Sync
