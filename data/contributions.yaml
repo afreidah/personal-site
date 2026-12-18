@@ -23,10 +23,11 @@
 - name: Wander
   logo: wander.svg
   tagline: Workload-identity, token renewal, Go upgrades, and integration tests
-  summary: "Ongoing contributor to [Wander](https://openwander.org/wander/), the open source workload orchestrator; now a member of the open-wander organization with full merge rights. The merged PRs:"
+  summary: "Ongoing contributor to [Wander](https://openwander.org/wander/), the open source workload orchestrator; now an admin of the open-wander organization. In progress: logging tasks and services in to Consul with workload identities ([PR #258](https://github.com/open-wander/wander/pull/258)), and the plan for a job `secret` block in 0.3.0 ([PR #276](https://github.com/open-wander/wander/pull/276)). The merged PRs:"
   items:
     - "[PR #212](https://github.com/open-wander/wander/pull/212) - build with Go 1.27.5 and drop the moby/moby dependency"
-    - "[PR #203](https://github.com/open-wander/wander/pull/203) - replace non-renewable Vault tokens earlier in their TTL"
+    - "[PR #208](https://github.com/open-wander/wander/pull/208) - write the design for logging in to Consul with workload identities"
+    - "[PR #203](https://github.com/open-wander/wander/pull/203) - replace non-renewable Vault tokens later in their TTL"
     - "[PR #202](https://github.com/open-wander/wander/pull/202) - renew Vault tokens without holding the Vault client's lock"
     - "[PR #197](https://github.com/open-wander/wander/pull/197) - bring the codebase up to Go 1.27.4 and pin the dev tools"
     - "[PR #193](https://github.com/open-wander/wander/pull/193) - log tasks in to Vault and OpenBao with workload identities"
@@ -37,28 +38,20 @@
     - "[PR #60](https://github.com/open-wander/wander/pull/60) - add Go integration tests for a multi-node cluster"
     - "[PR #56](https://github.com/open-wander/wander/pull/56) - compare pagination tokens field by field"
 
-- name: awesome-selfhosted
+- name: Awesome lists
   logo: awesome-selfhosted.svg
-  tagline: s3-orchestrator accepted into the curated directory of self-hostable software
-  summary: Got [s3-orchestrator](https://github.com/afreidah/s3-orchestrator) accepted into [awesome-selfhosted](https://awesome-selfhosted.net/), the curated directory of free self-hostable software. It's listed under File Transfer - Object Storage & File Servers.
+  tagline: s3-orchestrator accepted into curated software lists
+  summary: "[s3-orchestrator](https://github.com/afreidah/s3-orchestrator) has been reviewed and accepted into these curated lists:"
+  items:
+    - "[awesome-selfhosted](https://awesome-selfhosted.net/) - free self-hostable software, under File Transfer - Object Storage & File Servers ([PR #3121](https://github.com/awesome-selfhosted/awesome-selfhosted-data/pull/3121))"
+    - "[awesome-go](https://awesome-go.com/) - Go frameworks, libraries and software, under Server Applications ([PR #6978](https://github.com/avelino/awesome-go/pull/6978))"
+    - "[awesome-homelab](https://github.com/Minh141120/awesome-homelab) - tools and resources for building and running a homelab, under the Storage layer ([PR #41](https://github.com/Minh141120/awesome-homelab/pull/41))"
+    - "[awesome-bigdata](https://github.com/oxnr/awesome-bigdata) - big data frameworks and resources, under Distributed Filesystem ([PR #424](https://github.com/oxnr/awesome-bigdata/pull/424))"
   links:
-    - { label: "PR #3121", url: "https://github.com/awesome-selfhosted/awesome-selfhosted-data/pull/3121" }
-    - { label: Listing, url: "https://awesome-selfhosted.net/index.html#s3-orchestrator" }
-
-- name: awesome-go
-  logo: go-logo.png
-  tagline: s3-orchestrator accepted into the curated list of Go software
-  summary: Got [s3-orchestrator](https://github.com/afreidah/s3-orchestrator) accepted into [awesome-go](https://awesome-go.com/), the curated list of Go frameworks, libraries and software. It's listed under Server Applications.
-  links:
-    - { label: "PR #6978", url: "https://github.com/avelino/awesome-go/pull/6978" }
-    - { label: Listing, url: "https://awesome-go.com/#server-applications" }
-
-- name: awesome-homelab
-  tagline: s3-orchestrator accepted into the curated homelab list
-  summary: Got [s3-orchestrator](https://github.com/afreidah/s3-orchestrator) accepted into [awesome-homelab](https://github.com/Minh141120/awesome-homelab), a curated list of tools and resources for building and running a homelab. It's listed under the Storage layer.
-  links:
-    - { label: "PR #41", url: "https://github.com/Minh141120/awesome-homelab/pull/41" }
-    - { label: Listing, url: "https://github.com/Minh141120/awesome-homelab#06-storage" }
+    - { label: awesome-selfhosted, url: "https://awesome-selfhosted.net/index.html#s3-orchestrator" }
+    - { label: awesome-go, url: "https://awesome-go.com/#server-applications" }
+    - { label: awesome-homelab, url: "https://github.com/Minh141120/awesome-homelab#06-storage" }
+    - { label: awesome-bigdata, url: "https://github.com/oxnr/awesome-bigdata#distributed-filesystem" }
 
 - name: Go Protobuf Library
   logo: go-logo.png
