@@ -23,8 +23,10 @@
 - name: Wander
   logo: wander.svg
   tagline: Workload-identity, token renewal, Go upgrades, and integration tests
-  summary: "Ongoing contributor to [Wander](https://openwander.org/wander/), the open source workload orchestrator; now an admin of the open-wander organization. In progress: logging tasks and services in to Consul with workload identities ([PR #258](https://github.com/open-wander/wander/pull/258)), and the plan for a job `secret` block in 0.3.0 ([PR #276](https://github.com/open-wander/wander/pull/276)). The merged PRs:"
+  summary: "Ongoing contributor to [Wander](https://openwander.org/wander/), the open source workload orchestrator; now a member of the open-wander organization. The merged PRs:"
   items:
+    - "[PR #276](https://github.com/open-wander/wander/pull/276) - plan the job `secret` block for 0.3.0"
+    - "[PR #258](https://github.com/open-wander/wander/pull/258) - log tasks and services in to Consul with workload identities"
     - "[PR #212](https://github.com/open-wander/wander/pull/212) - build with Go 1.27.5 and drop the moby/moby dependency"
     - "[PR #208](https://github.com/open-wander/wander/pull/208) - write the design for logging in to Consul with workload identities"
     - "[PR #203](https://github.com/open-wander/wander/pull/203) - replace non-renewable Vault tokens later in their TTL"
