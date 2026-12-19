@@ -3,17 +3,18 @@
 #
 # Author: Alex Freidah
 #
-# Builds and pushes the site image on every push to main: munchbox's
-# docker-make job runs `make push` against this commit in a Firecracker
-# microVM. The image is tagged from .version, so a merge without a bump
-# republishes that tag.
+# Releases every push to main: munchbox's docker-make job runs `make push`
+# against this commit in a Firecracker microVM, then the version is recorded in
+# Consul and every munchbox Nomad job that runs the site rolled out. The image
+# is tagged from .version, so a merge without a bump republishes that tag.
 #
 # Runs on Vagabond's github-runner on the homelab pool, which the
 # ci-runner-scaler dispatches for this repo's queued self-hosted jobs, because
-# the Vagabond API is reachable only on the LAN. That runner has no Docker, so
-# the build goes to docker-make, and the CLI that dispatches it is built from
-# vagabond's source. The homelab pool has one build slot and Vagabond does not
-# queue, so a dispatch refused for room is tried again every 30s for up to 30
+# the Vagabond API, Consul and Nomad are reachable only on the LAN. That runner
+# has no Docker, so the build goes to docker-make, and the CLI that dispatches
+# it is built from vagabond's source. It reads its Nomad address, CA and token
+# from Vault. The homelab pool has one build slot and Vagabond does not queue,
+# so a dispatch refused for room is tried again every 30s for up to 30
 # minutes. munchbox's github-secrets leaf syncs the workflow's secrets from
 # Vault.
 # -------------------------------------------------------------------------------
@@ -34,8 +35,10 @@ permissions:
 jobs:
   release:
     runs-on: self-hosted
-    timeout-minutes: 45
+    timeout-minutes: 50
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
         with:
           repository: afreidah/vagabond
@@ -75,3 +78,59 @@ jobs:
             echo "The homelab pool has no room; trying again in 30s."
             sleep 30
           done
+
+      - name: Record the released version
+        env:
+          CONSUL_HTTP_TOKEN: ${{ secrets.CONSUL_HTTP_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          version=$(cat .version)
+          consul kv put deploy/versions/personal-site "$version"
+          got=$(consul kv get deploy/versions/personal-site)
+          [ "$got" = "$version" ] || {
+            echo "::error::personal-site readback mismatch: stored $got, expected $version"
+            exit 1
+          }
+          echo "recorded personal-site ${got}"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        with:
+          repository: afreidah/munchbox
+          path: munchbox
+          persist-credentials: false
+
+      - name: Deploy the released version
+        working-directory: munchbox/nomad
+        env:
+          CONSUL_HTTP_TOKEN: ${{ secrets.CONSUL_HTTP_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          # The jobs declaring the version recorded above, by the name make run takes
+          jobs=$(grep -rlE '^variable "personal_site_version"' jobs \
+            --include='*.nomad.hcl' --exclude-dir=deprecated \
+            | sed 's|.*/||; s|\.nomad\.hcl$||' | sort -u || true)
+          if [ -z "$jobs" ]; then
+            echo "::error::no munchbox job declares a personal_site_version variable"
+            exit 1
+          fi
+
+          # Every rollout at once; make run reads the version from Consul and waits
+          declare -A pid
+          for job in $jobs; do
+            make run JOB="$job" > "$RUNNER_TEMP/deploy-$job.log" 2>&1 &
+            pid[$job]=$!
+          done
+
+          # Each job's output in its own group, and a failed rollout fails the step
+          rc=0
+          for job in $jobs; do
+            ok=yes
+            wait "${pid[$job]}" || ok=no
+            echo "::group::$job"
+            cat "$RUNNER_TEMP/deploy-$job.log"
+            echo "::endgroup::"
+            [ "$ok" = yes ] || { echo "::error::$job did not deploy"; rc=1; }
+          done
+          exit "$rc"
