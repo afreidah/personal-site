@@ -22,38 +22,56 @@
 
 - name: Wander
   logo: wander.svg
-  tagline: Workload-identity, token renewal, Go upgrades, and integration tests
+  tagline: Secrets providers, the job secret block, workload identity, token renewal, and Go upgrades
+  count: 25
   summary: "Ongoing contributor to [Wander](https://openwander.org/wander/), the open source workload orchestrator; now a member of the open-wander organization. The merged PRs:"
-  items:
-    - "[PR #276](https://github.com/open-wander/wander/pull/276) - plan the job `secret` block for 0.3.0"
-    - "[PR #258](https://github.com/open-wander/wander/pull/258) - log tasks and services in to Consul with workload identities"
-    - "[PR #212](https://github.com/open-wander/wander/pull/212) - build with Go 1.27.5 and drop the moby/moby dependency"
-    - "[PR #208](https://github.com/open-wander/wander/pull/208) - write the design for logging in to Consul with workload identities"
-    - "[PR #203](https://github.com/open-wander/wander/pull/203) - replace non-renewable Vault tokens later in their TTL"
-    - "[PR #202](https://github.com/open-wander/wander/pull/202) - renew Vault tokens without holding the Vault client's lock"
-    - "[PR #197](https://github.com/open-wander/wander/pull/197) - bring the codebase up to Go 1.27.4 and pin the dev tools"
-    - "[PR #193](https://github.com/open-wander/wander/pull/193) - log tasks in to Vault and OpenBao with workload identities"
-    - "[PR #153](https://github.com/open-wander/wander/pull/153) - issue workload identities that Vault and OpenBao can verify"
-    - "[PR #92](https://github.com/open-wander/wander/pull/92) - launch periodic jobs on the days their cron spec names"
-    - "[PR #87](https://github.com/open-wander/wander/pull/87) - patch otel and gorilla/websocket vulnerabilities"
-    - "[PR #86](https://github.com/open-wander/wander/pull/86) - add a Consul and Vault baseline to the integration cluster"
-    - "[PR #60](https://github.com/open-wander/wander/pull/60) - add Go integration tests for a multi-node cluster"
-    - "[PR #56](https://github.com/open-wander/wander/pull/56) - compare pagination tokens field by field"
+  groups:
+    - title: "[open-wander/wander](https://github.com/open-wander/wander)"
+      items:
+        - "[PR #363](https://github.com/open-wander/wander/pull/363) - render a template once and run its `change_script` on first render"
+        - "[PR #362](https://github.com/open-wander/wander/pull/362) - support the Docker `cgroupns` option"
+        - "[PR #355](https://github.com/open-wander/wander/pull/355) - accept a reschedule delay as low as one second"
+        - "[PR #339](https://github.com/open-wander/wander/pull/339) - accept optional attributes and `any` in variable type definitions"
+        - "[PR #338](https://github.com/open-wander/wander/pull/338) - move the job file parser to open-wander/hcl v2.26.0"
+        - "[PR #328](https://github.com/open-wander/wander/pull/328) - run custom secrets provider plugins on the client"
+        - "[PR #315](https://github.com/open-wander/wander/pull/315) - fetch secrets from the Nomad and Vault providers"
+        - "[PR #305](https://github.com/open-wander/wander/pull/305) - accept the `secret` block in jobs, groups and tasks"
+        - "[PR #276](https://github.com/open-wander/wander/pull/276) - plan the job `secret` block for 0.3.0"
+        - "[PR #258](https://github.com/open-wander/wander/pull/258) - log tasks and services in to Consul with workload identities"
+        - "[PR #212](https://github.com/open-wander/wander/pull/212) - build with Go 1.27.5 and drop the moby/moby dependency"
+        - "[PR #208](https://github.com/open-wander/wander/pull/208) - write the design for logging in to Consul with workload identities"
+        - "[PR #203](https://github.com/open-wander/wander/pull/203) - replace non-renewable Vault tokens later in their TTL"
+        - "[PR #202](https://github.com/open-wander/wander/pull/202) - renew Vault tokens without holding the Vault client's lock"
+        - "[PR #197](https://github.com/open-wander/wander/pull/197) - bring the codebase up to Go 1.27.4 and pin the dev tools"
+        - "[PR #193](https://github.com/open-wander/wander/pull/193) - log tasks in to Vault and OpenBao with workload identities"
+        - "[PR #153](https://github.com/open-wander/wander/pull/153) - issue workload identities that Vault and OpenBao can verify"
+        - "[PR #92](https://github.com/open-wander/wander/pull/92) - launch periodic jobs on the days their cron spec names"
+        - "[PR #87](https://github.com/open-wander/wander/pull/87) - patch otel and gorilla/websocket vulnerabilities"
+        - "[PR #86](https://github.com/open-wander/wander/pull/86) - add a Consul and Vault baseline to the integration cluster"
+        - "[PR #60](https://github.com/open-wander/wander/pull/60) - add Go integration tests for a multi-node cluster"
+        - "[PR #56](https://github.com/open-wander/wander/pull/56) - compare pagination tokens field by field"
+    - title: "HashiCorp HCL and cronexpr, forked and fixed for open-wander"
+      items:
+        - "[open-wander/hcl #2](https://github.com/open-wander/hcl/pull/2) - skip struct tags when a block decodes into a map"
+        - "[open-wander/hcl #1](https://github.com/open-wander/hcl/pull/1) - apply Wander's HCL patches to v2.26.0"
+        - "[open-wander/cronexpr #1](https://github.com/open-wander/cronexpr/pull/1) - keep Sunday in day-of-week spans and read leading zeros"
 
 - name: Awesome lists
   logo: awesome-selfhosted.svg
   tagline: s3-orchestrator accepted into curated software lists
   summary: "[s3-orchestrator](https://github.com/afreidah/s3-orchestrator) has been reviewed and accepted into these curated lists:"
   items:
-    - "[awesome-selfhosted](https://awesome-selfhosted.net/) - free self-hostable software, under File Transfer - Object Storage & File Servers ([PR #3121](https://github.com/awesome-selfhosted/awesome-selfhosted-data/pull/3121))"
-    - "[awesome-go](https://awesome-go.com/) - Go frameworks, libraries and software, under Server Applications ([PR #6978](https://github.com/avelino/awesome-go/pull/6978))"
-    - "[awesome-homelab](https://github.com/Minh141120/awesome-homelab) - tools and resources for building and running a homelab, under the Storage layer ([PR #41](https://github.com/Minh141120/awesome-homelab/pull/41))"
-    - "[awesome-bigdata](https://github.com/oxnr/awesome-bigdata) - big data frameworks and resources, under Distributed Filesystem ([PR #424](https://github.com/oxnr/awesome-bigdata/pull/424))"
+    - "[awesome-selfhosted](https://awesome-selfhosted.net/) - Object Storage & File Servers ([PR #3121](https://github.com/awesome-selfhosted/awesome-selfhosted-data/pull/3121))"
+    - "[awesome-go](https://awesome-go.com/) - Server Applications ([PR #6978](https://github.com/avelino/awesome-go/pull/6978))"
+    - "[awesome-homelab](https://github.com/Minh141120/awesome-homelab) - Storage layer ([PR #41](https://github.com/Minh141120/awesome-homelab/pull/41))"
+    - "[awesome-bigdata](https://github.com/oxnr/awesome-bigdata) - Distributed Filesystem ([PR #424](https://github.com/oxnr/awesome-bigdata/pull/424))"
+    - "[awesome-tf](https://github.com/shuaibiyy/awesome-tf) - Community providers, the Terraform provider ([PR #498](https://github.com/shuaibiyy/awesome-tf/pull/498))"
   links:
     - { label: awesome-selfhosted, url: "https://awesome-selfhosted.net/index.html#s3-orchestrator" }
     - { label: awesome-go, url: "https://awesome-go.com/#server-applications" }
     - { label: awesome-homelab, url: "https://github.com/Minh141120/awesome-homelab#06-storage" }
     - { label: awesome-bigdata, url: "https://github.com/oxnr/awesome-bigdata#distributed-filesystem" }
+    - { label: awesome-tf, url: "https://github.com/shuaibiyy/awesome-tf#community-providers" }
 
 - name: Go Protobuf Library
   logo: go-logo.png
