@@ -1,5 +1,7 @@
-{{- /* A contributions.yaml entry with `count` set to its number of groups, or
-       its number of items when it has none, or 1 for an entry with neither. */ -}}
+{{- /* A contributions.yaml entry's `count` badge: an explicit `count` in the
+       entry wins, for one that groups its items by category and still wants the
+       item total; else its number of groups, or of items when it has none, or
+       1 for an entry with neither. */ -}}
 {{- $n := 1 }}
-{{- with .groups }}{{ $n = len . }}{{ else }}{{ with .items }}{{ $n = len . }}{{ end }}{{ end }}
+{{- with .count }}{{ $n = . }}{{ else }}{{ with .groups }}{{ $n = len . }}{{ else }}{{ with .items }}{{ $n = len . }}{{ end }}{{ end }}{{ end }}
 {{- return merge . (dict "count" $n) }}
