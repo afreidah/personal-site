@@ -67,6 +67,7 @@
     - "[awesome-bigdata](https://github.com/oxnr/awesome-bigdata) - Distributed Filesystem ([PR #424](https://github.com/oxnr/awesome-bigdata/pull/424))"
     - "[awesome-tf](https://github.com/shuaibiyy/awesome-tf) - Community providers, the Terraform provider ([PR #498](https://github.com/shuaibiyy/awesome-tf/pull/498))"
     - "[awesome-cloud-native](https://github.com/rootsongjc/awesome-cloud-native) - Storage & Data Management ([PR #249](https://github.com/rootsongjc/awesome-cloud-native/pull/249))"
+    - "[awesome-cloud-computing](https://awesome-clouds.com/) - Multi-cloud Management ([PR #54](https://github.com/TzuriLabs/awesome-cloud-computing/pull/54))"
   links:
     - { label: awesome-selfhosted, url: "https://awesome-selfhosted.net/index.html#s3-orchestrator" }
     - { label: awesome-go, url: "https://awesome-go.com/#server-applications" }
@@ -74,6 +75,7 @@
     - { label: awesome-bigdata, url: "https://github.com/oxnr/awesome-bigdata#distributed-filesystem" }
     - { label: awesome-tf, url: "https://github.com/shuaibiyy/awesome-tf#community-providers" }
     - { label: awesome-cloud-native, url: "https://github.com/rootsongjc/awesome-cloud-native#storage--data-management" }
+    - { label: awesome-cloud-computing, url: "https://awesome-clouds.com/tools/multi-cloud-management/" }
 
 - name: Go Protobuf Library
   logo: go-logo.png
